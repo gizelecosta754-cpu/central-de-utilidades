@@ -1,23 +1,61 @@
 
 // ===================================
+// FUNÇÕES AUXILIARES
+// ===================================
+
+// Calcula o valor com desconto
+function calcularValorComDesconto(preco, desconto) {
+    const economia = preco * desconto / 100;
+    return preco - economia;
+}
+
+// Calcula o valor de cada parcela
+function calcularValorParcela(total, parcelas) {
+    return total / parcelas;
+}
+
+// Soma as despesas usando DO...WHILE
+function calcularTotalDespesas(lista) {
+    let total = 0;
+    let i = 0;
+
+    if (lista.length > 0) {
+        do {
+            total += lista[i].valor;
+            i++;
+        } while (i < lista.length);
+    }
+
+    return total;
+}
+
+
+// ===================================
 // CALCULADORA DE DESCONTO
 // ===================================
 
 function calcularDesconto() {
-    const preco = Number(document.getElementById("preco").value);
-    const desconto = Number(document.getElementById("desconto").value);
+    const campoPreco = document.getElementById("preco").value;
+    const campoDesconto = document.getElementById("desconto").value;
+
+    const preco = Number(campoPreco);
+    const desconto = Number(campoDesconto);
 
     if (
-        document.getElementById("preco").value === "" ||
-        document.getElementById("desconto").value === "" ||
-        preco <= 0 || desconto < 0 || desconto > 100
+        campoPreco === "" ||
+        campoDesconto === "" ||
+        !Number.isFinite(preco) ||
+        !Number.isFinite(desconto) ||
+        preco <= 0 ||
+        desconto < 0 ||
+        desconto > 100
     ) {
         alert("Digite valores válidos!");
         return;
     }
 
-    const economia = preco * desconto / 100;
-    const valorFinal = preco - economia;
+    const valorFinal = calcularValorComDesconto(preco, desconto);
+    const economia = preco - valorFinal;
 
     document.getElementById("resultadoDesconto").innerHTML =
         "Desconto: R$ " + economia.toFixed(2) +
@@ -30,20 +68,26 @@ function calcularDesconto() {
 // ===================================
 
 function calcularParcelas() {
-    const total = Number(document.getElementById("totalCompra").value);
-    const parcelas = Number(document.getElementById("parcelas").value);
+    const campoTotal = document.getElementById("totalCompra").value;
+    const campoParcelas = document.getElementById("parcelas").value;
+
+    const total = Number(campoTotal);
+    const parcelas = Number(campoParcelas);
 
     if (
-        document.getElementById("totalCompra").value === "" ||
-        document.getElementById("parcelas").value === "" ||
-        total <= 0 || parcelas <= 0 ||
+        campoTotal === "" ||
+        campoParcelas === "" ||
+        !Number.isFinite(total) ||
+        !Number.isFinite(parcelas) ||
+        total <= 0 ||
+        parcelas <= 0 ||
         !Number.isInteger(parcelas)
     ) {
         alert("Digite valores válidos!");
         return;
     }
 
-    const valorParcela = total / parcelas;
+    const valorParcela = calcularValorParcela(total, parcelas);
 
     document.getElementById("resultadoParcelas").innerHTML =
         "Cada parcela será de R$ " + valorParcela.toFixed(2);
@@ -55,18 +99,30 @@ function calcularParcelas() {
 // ===================================
 
 function simularInvestimento() {
-    const inicial = Number(document.getElementById("investimento").value);
-    const aporte = Number(document.getElementById("aporte").value);
-    const taxa = Number(document.getElementById("taxa").value);
-    const meses = Number(document.getElementById("meses").value);
+    const campoInicial = document.getElementById("investimento").value;
+    const campoAporte = document.getElementById("aporte").value;
+    const campoTaxa = document.getElementById("taxa").value;
+    const campoMeses = document.getElementById("meses").value;
+
+    const inicial = Number(campoInicial);
+    const aporte = Number(campoAporte);
+    const taxa = Number(campoTaxa);
+    const meses = Number(campoMeses);
 
     if (
-        document.getElementById("investimento").value === "" ||
-        document.getElementById("aporte").value === "" ||
-        document.getElementById("taxa").value === "" ||
-        document.getElementById("meses").value === "" ||
-        inicial < 0 || aporte < 0 || taxa < 0 ||
-        meses <= 0 || !Number.isInteger(meses)
+        campoInicial === "" ||
+        campoAporte === "" ||
+        campoTaxa === "" ||
+        campoMeses === "" ||
+        !Number.isFinite(inicial) ||
+        !Number.isFinite(aporte) ||
+        !Number.isFinite(taxa) ||
+        !Number.isFinite(meses) ||
+        inicial < 0 ||
+        aporte < 0 ||
+        taxa < 0 ||
+        meses <= 0 ||
+        !Number.isInteger(meses)
     ) {
         alert("Digite valores válidos!");
         return;
@@ -103,7 +159,12 @@ function adicionarDespesa() {
     const campoValor = document.getElementById("valorDespesa").value;
     const valor = Number(campoValor);
 
-    if (descricao === "" || campoValor === "" || valor <= 0) {
+    if (
+        descricao === "" ||
+        campoValor === "" ||
+        !Number.isFinite(valor) ||
+        valor <= 0
+    ) {
         alert("Informe uma descrição e um valor válido!");
         return;
     }
@@ -129,13 +190,10 @@ function atualizarLista() {
 
     lista.innerHTML = "";
 
-    let total = 0;
+    const total = calcularTotalDespesas(despesas);
 
     for (let i = 0; i < despesas.length; i++) {
-        total += despesas[i].valor;
-
         const item = document.createElement("li");
-
         const texto = document.createElement("span");
 
         texto.textContent =
@@ -159,7 +217,6 @@ function atualizarLista() {
     }
 
     const totalItem = document.createElement("li");
-
     totalItem.textContent = "Total: R$ " + total.toFixed(2);
 
     lista.appendChild(totalItem);
@@ -186,11 +243,13 @@ function atualizarLista() {
 // DIVIDIR DESPESAS
 
 function dividirDespesas() {
-    const pessoas = Number(document.getElementById("pessoas").value);
+    const campoPessoas = document.getElementById("pessoas").value;
+    const pessoas = Number(campoPessoas);
 
     if (
         despesas.length === 0 ||
-        document.getElementById("pessoas").value === "" ||
+        campoPessoas === "" ||
+        !Number.isFinite(pessoas) ||
         pessoas <= 0 ||
         !Number.isInteger(pessoas)
     ) {
@@ -198,30 +257,10 @@ function dividirDespesas() {
         return;
     }
 
-    let total = 0;
-
-    for (let i = 0; i < despesas.length; i++) {
-        total += despesas[i].valor;
-    }
-
+    const total = calcularTotalDespesas(despesas);
     const resultado = total / pessoas;
 
     document.getElementById("resultadoDespesas").innerHTML =
         "Total das despesas: R$ " + total.toFixed(2) +
         "<br>Valor por pessoa: R$ " + resultado.toFixed(2);
 }
-
-
-// ===================================
-// EXEMPLO DE ESTRUTURA DO...WHILE
-// ===================================
-
-function demonstrarDoWhile() {
-    let contador = 1;
-
-    do {
-        contador++;
-    } while (contador <= 3);
-
-    return contador;
-        }
