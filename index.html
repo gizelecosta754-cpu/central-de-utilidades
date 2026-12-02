@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central de Utilidades</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Central de Utilidades</h1>
+    <p>Ferramentas para facilitar seu dia a dia.</p>
+</header>
+
+<main>
+    <h2>Calculadora de Desconto</h2>
+    <section>
+        <input type="number" id="preco" placeholder="Preço original">
+        <input type="number" id="desconto" placeholder="Desconto (%)">
+        <button onclick="calcularDesconto()">Calcular</button>
+        <p id="resultadoDesconto"></p>
+    </section>
+
+    <h2>Calculadora de Parcelas</h2>
+    <section>
+        <input type="number" id="totalCompra" placeholder="Valor da compra">
+        <input type="number" id="parcelas" placeholder="Número de parcelas">
+        <button onclick="calcularParcelas()">Calcular</button>
+        <p id="resultadoParcelas"></p>
+    </section>
+
+    <h2>Simulador de Investimentos</h2>
+    <section>
+        <input type="number" id="investimento" placeholder="Valor inicial">
+        <input type="number" id="aporte" placeholder="Aporte mensal">
+        <input type="number" id="taxa" placeholder="Taxa mensal (%)">
+        <input type="number" id="meses" placeholder="Quantidade de meses">
+        <button onclick="simularInvestimento()">Simular</button>
+        <p id="resultadoInvestimento"></p>
+    </section>
+
+    <h2>Divisor de Despesas</h2>
+    <section>
+        <input type="text" id="descricao" placeholder="Descrição da despesa">
+        <input type="number" id="valorDespesa" placeholder="Valor da despesa">
+        <button onclick="adicionarDespesa()">Adicionar despesa</button>
+        <ul id="listaDespesas"></ul>
+        <input type="number" id="pessoas" placeholder="Quantidade de pessoas">
+        <button onclick="dividirDespesas()">Dividir despesas</button>
+        <p id="resultadoDespesas"></p>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
